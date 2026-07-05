@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Badr Mohamed - Senior Odoo Functional Consultant</title>
+  <style>
+  :root{
+    --bg:#0f1115;
+  --bg-alt:#151822;
+  --card:#1b1f2a;
+  --accent:#6ee7b7;
+  --accent2:#7dd3fc;
+  --text:#e6e8ec;
+      --muted:#9aa3b2;
+  --border:#262b38;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+    font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+}
+a{color:var(--accent2);text-decoration:none;}
+.container{max-width:1100px;margin:0 auto;padding:0 24px;}
+header.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(15,17,21,0.9);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border);
+}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1100px;margin:0 auto;}
+.logo{font-weight:700;font-size:1.1rem;letter-spacing:1px;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex;gap:24px;flex-wrap:wrap;}
+.nav-links a{color:var(--muted);font-size:0.92rem;font-weight:600;}
+.nav-links a:hover{color:var(--accent);}
+
+.hero{
+  padding:90px 0 70px;
+  text-align:center;
+  background:radial-gradient(circle at 50% 0%, rgba(110,231,183,0.08), transparent 60%);
+}
+.hero h1{font-size:2.6rem;margin-bottom:10px;}
+.hero .role{color:var(--accent2);font-weight:600;font-size:1.15rem;margin-bottom:18px;}
+.hero p.summary{max-width:720px;margin:0 auto 26px;color:var(--muted);}
+.hero .meta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;color:var(--muted);font-size:0.92rem;margin-bottom:26px;}
+.btn-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn{
+    padding:12px 24px;border-radius:8px;font-weight:600;font-size:0.95rem;
+  border:1px solid var(--border);
+}
+.btn.primary{background:var(--accent);color:#0f1115;border:none;}
+.btn.secondary{color:var(--text);}
+
+section{padding:64px 0;border-top:1px solid var(--border);}
+h2.section-title{
+    font-size:1.6rem;margin-bottom:8px;
+}
+p.section-sub{color:var(--muted);margin-bottom:36px;font-size:0.95rem;}
+
+/* About / competencies */
+.competencies{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.comp-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.comp-card h3{font-size:1rem;color:var(--accent);margin-bottom:8px;}
+.comp-card p{color:var(--muted);font-size:0.88rem;}
+
+/* Timeline */
+.timeline{position:relative;margin-left:8px;border-left:2px solid var(--border);padding-left:28px;}
+.tl-item{position:relative;margin-bottom:38px;}
+.tl-item:last-child{margin-bottom:0;}
+.tl-dot{position:absolute;left:-37px;top:4px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);}
+.tl-item h3{font-size:1.05rem;margin-bottom:2px;}
+.tl-item .company{color:var(--accent2);font-size:0.92rem;font-weight:600;margin-bottom:2px;}
+.tl-item .dates{color:var(--muted);font-size:0.82rem;margin-bottom:12px;}
+.tl-item ul{margin-left:18px;color:var(--muted);font-size:0.9rem;}
+.tl-item li{margin-bottom:6px;}
+  .badge-current{display:inline-block;background:rgba(110,231,183,0.15);color:var(--accent);font-size:0.7rem;padding:2px 8px;border-radius:20px;margin-left:8px;font-weight:700;}
+
+/* Projects */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;}
+.project-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:20px;}
+.project-card h3{font-size:1.02rem;margin-bottom:6px;}
+  .project-card .tag{display:inline-block;color:var(--accent2);font-size:0.78rem;margin-bottom:10px;font-weight:600;}
+  .project-card p{color:var(--muted);font-size:0.88rem;}
+
+/* Skills */
+.skills-group{margin-bottom:28px;}
+.skills-group h3{font-size:0.95rem;color:var(--accent);margin-bottom:14px;text-transform:uppercase;letter-spacing:0.5px;}
+.pill-row{display:flex;flex-wrap:wrap;gap:10px;}
+.pill{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:0.85rem;color:var(--text);}
+
+/* Education / Certs */
+.grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:22px;}
+.card h3{margin-bottom:10px;font-size:1.05rem;color:var(--accent2);}
+.edu-entry{margin-bottom:14px;}
+  .edu-entry .title{font-weight:600;}
+.edu-entry .sub{color:var(--muted);font-size:0.85rem;}
+.cert-list{list-style:none;}
+.cert-list li{margin-bottom:10px;font-size:0.9rem;color:var(--muted);}
+.cert-list li strong{color:var(--text);}
+
+/* Languages */
+.lang-row{display:flex;gap:40px;flex-wrap:wrap;}
+.lang-item{min-width:160px;}
+  .lang-item .name{font-weight:700;margin-bottom:6px;}
+.bar{height:8px;border-radius:4px;background:var(--border);overflow:hidden;}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.lang-item .level{color:var(--muted);font-size:0.8rem;margin-top:6px;}
+
+/* Contact */
+.contact-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:36px;text-align:center;}
+.contact-links{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin-top:20px;}
+.contact-links a{color:var(--text);font-size:0.95rem;font-weight:600;}
+.contact-links a:hover{color:var(--accent);}
+
+footer{padding:28px 0;text-align:center;color:var(--muted);font-size:0.82rem;border-top:1px solid var(--border);}
+</style>
+  </head>
+  <body>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="logo">BADR<span>.</span>MOHAMED</div>
+      <nav class="nav-links">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Badr Mohamed</h1>
+      <div class="role">Senior Odoo Functional Consultant &middot; Business Analyst &middot; ERP Solutions Architect</div>
+      <p class="summary">6+ years leading end-to-end Odoo ERP implementations across real estate, manufacturing, retail, distribution, and professional services in Egypt and the GCC. Officially certified on Odoo 17 and Odoo 18.</p>
+    <div class="meta">
+      <span>Cairo, Egypt</span>
+      <span>+20 155 666 7797</span>
+        <span>badrmohamedsayed0@gmail.com</span>
+      </div>
+      <div class="btn-row">
+        <a class="btn primary" href="#contact">Get in touch</a>
+      <a class="btn secondary" href="https://linkedin.com/in/badr-mohamed-badr" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <h2 class="section-title">About &amp; Core Competencies</h2>
+    <p class="section-sub">Translating complex business needs into BRD, SRS, and FRS deliverables, and leading cross-functional teams to on-time delivery of 20+ ERP projects.</p>
+      <div class="competencies">
+        <div class="comp-card">
+          <h3>ERP Implementation</h3>
+          <p>Full-cycle Odoo delivery, solution design, functional configuration, go-live &amp; hypercare, data migration.</p>
+        </div>
+        <div class="comp-card">
+          <h3>Business Analysis</h3>
+          <p>Requirements gathering, AS-IS/TO-BE analysis, gap analysis, BRD/SRS/FRS, process mapping (BPR), user stories.</p>
+        </div>
+        <div class="comp-card">
+          <h3>UAT &amp; Quality</h3>
+          <p>UAT scope design, test scenario authoring, multi-cycle testing, defect tracking, sign-off &amp; completion reports.</p>
+      </div>
+      <div class="comp-card">
+          <h3>Delivery &amp; Leadership</h3>
+          <p>Agile/Scrum, ERP presales &amp; demos, C-level stakeholder management, change management, team leadership.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <h2 class="section-title">Work Experience</h2>
+      <p class="section-sub">A track record of full-cycle ERP delivery across industries and regions.</p>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <h3>Senior Odoo Functional Consultant &amp; Business Analyst <span class="badge-current">CURRENT</span></h3>
+        <div class="company">DIS (Digital Integrated Solutions) &mdash; Certified Odoo Partner</div>
+        <div class="dates">Nov 2025 &mdash; Present &middot; Saudi Arabia &middot; Remote</div>
+        <ul>
+          <li>Lead end-to-end Odoo ERP presales and implementation engagements across multiple industries, partnering with sales teams and C-level stakeholders.</li>
+            <li>Drive the presales cycle &mdash; discovery, demonstrations, and qualification &mdash; converting business needs into roadmaps, proposals, and SOWs.</li>
+            <li>Perform AS-IS/TO-BE analysis and business process re-engineering; map requirements to Odoo standard before customization.</li>
+            <li>Lead UAT, data migration, go-live, and hypercare; mentor junior consultants across the delivery team.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <h3>Senior Odoo Functional Consultant &amp; Implementation Team Lead</h3>
+          <div class="company">Trend &mdash; Certified Odoo Partner</div>
+          <div class="dates">Jan 2024 &mdash; Nov 2025 &middot; Cairo, Egypt &middot; Hybrid</div>
+          <ul>
+            <li>Led multi-module, multi-industry Odoo implementations as senior functional consultant and team lead, owning delivery from kick-off to stabilization.</li>
+          <li>Facilitated requirements workshops with C-level stakeholders and produced functional solution designs and training materials.</li>
+            <li>Designed and governed end-to-end UAT, issuing formal completion reports with business sign-off.</li>
+            <li>Managed go-live planning, data migration, cutover, and hypercare across real estate, manufacturing, retail, and distribution projects.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <span class="tl-dot"></span>
+        <h3>Odoo Implementation Team Leader &amp; Functional Consultant</h3>
+        <div class="company">TrioSoft &mdash; Open-Source Technology Consulting</div>
+        <div class="dates">Dec 2022 &mdash; Jan 2024 &middot; Maadi, Cairo, Egypt &middot; Hybrid</div>
+          <ul>
+            <li>Led the Odoo implementation practice as functional lead and primary client-facing delivery manager.</li>
+          <li>Ran requirements workshops and produced detailed BRDs, translating business needs into configurations.</li>
+            <li>Managed large-scale data migration with validation frameworks achieving ~99% data accuracy pre-production.</li>
+            <li>Supervised and mentored consultants; managed client relationships, UAT coordination, and training.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <h3>Odoo Functional Consultant &amp; ERP Implementer</h3>
+          <div class="company">Peerless Technology</div>
+          <div class="dates">Nov 2021 &mdash; Dec 2022 &middot; Mohandessin, Giza, Egypt &middot; On-site</div>
+          <ul>
+            <li>Delivered full-cycle Odoo implementations covering business analysis, configuration, testing, training, and go-live support.</li>
+            <li>Conducted AS-IS process reviews and gap analyses; delivered BRDs and SRS documents.</li>
+          <li>Authored and executed UAT scenarios, tracked defect resolution, and supported data migration and hypercare.</li>
+          </ul>
+        </div>
+
+        <div class="tl-item">
+          <span class="tl-dot"></span>
+          <h3>Odoo Functional Consultant &amp; ERP Implementer</h3>
+          <div class="company">Centione</div>
+          <div class="dates">Jul 2020 &mdash; Dec 2021 &middot; Cairo, Egypt</div>
+          <ul>
+            <li>Conducted requirements workshops, configured Odoo modules, and supported UAT cycles through to sign-off.</li>
+            <li>Delivered end-user training and documentation, supported go-live and hypercare.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+  <section id="projects">
+    <div class="container">
+      <h2 class="section-title">Key Projects</h2>
+      <p class="section-sub">Selected ERP engagements across industries and regions.</p>
+      <div class="projects-grid">
+        <div class="project-card">
+          <span class="tag">Modular Construction &middot; KSA</span>
+          <h3>MODUPOD (2025&ndash;2026)</h3>
+          <p>Full functional ownership: BRD, backlog, UAT, go-live and KPI tracking for a project-based manufacturing &amp; quality ERP platform on Odoo v18.</p>
+        </div>
+        <div class="project-card">
+          <span class="tag">Petrochemicals &middot; KSA</span>
+          <h3>Afaq Foundations (2025&ndash;Present)</h3>
+          <p>BRD, UAT, go-live and scope governance for a process-manufacturing (base oils) ERP platform.</p>
+        </div>
+        <div class="project-card">
+          <span class="tag">Manufacturing &middot; KSA</span>
+          <h3>Al-Omran Company (2025&ndash;Present)</h3>
+          <p>Multi-module implementation for a cooling / display-refrigeration and store-equipment manufacturer.</p>
+        </div>
+        <div class="project-card">
+          <span class="tag">Real Estate &middot; Qatar</span>
+          <h3>Taqat Properties (2025)</h3>
+          <p>Property portfolio, leasing, and facility-management platform: backlog, BRD, UAT governance, and go-live coordination.</p>
+        </div>
+        <div class="project-card">
+          <span class="tag">Real Estate &middot; Egypt</span>
+          <h3>Misr Investment Company (2024)</h3>
+          <p>BRD, requirements documentation, integration design, and UAT sign-off for asset-tracking and maintenance workflows.</p>
+        </div>
+        <div class="project-card">
+          <span class="tag">Healthcare &middot; Egypt</span>
+          <h3>El Nahar Medical Solutions (2020&ndash;2022)</h3>
+          <p>End-to-end business analysis: process mapping, BRD, UAT, and integration with distribution and billing systems.</p>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="container">
+      <h2 class="section-title">Skills</h2>
+      <div class="skills-group">
+        <h3>Odoo Modules</h3>
+        <div class="pill-row">
+          <span class="pill">Accounting</span>
+          <span class="pill">Sales</span>
+          <span class="pill">CRM</span>
+          <span class="pill">Purchase</span>
+          <span class="pill">Inventory</span>
+          <span class="pill">Manufacturing (MRP)</span>
+          <span class="pill">HR &amp; Payroll</span>
+          <span class="pill">Project</span>
+          <span class="pill">Field Service</span>
+          <span class="pill">POS</span>
+          <span class="pill">eCommerce</span>
+          <span class="pill">Real Estate</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <h3>Platform &amp; Tools</h3>
+        <div class="pill-row">
+          <span class="pill">Odoo Studio</span>
+        <span class="pill">System Integration &amp; APIs</span>
+          <span class="pill">Reporting &amp; Analytics (BI)</span>
+          <span class="pill">Workflow Automation</span>
+          <span class="pill">Microsoft Office</span>
+          <span class="pill">Visio</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <h2 class="section-title">Education &amp; Certifications</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Education</h3>
+          <div class="edu-entry">
+            <div class="title">Bachelor's Degree in Accounting &amp; Finance</div>
+            <div class="sub">Cairo University &mdash; Faculty of Commerce</div>
+            <div class="sub">Sep 2014 &mdash; May 2018</div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Certifications</h3>
+          <ul class="cert-list">
+            <li><strong>Odoo 18 Functional Consultant</strong> &mdash; Official Odoo Certification</li>
+            <li><strong>Odoo 17 Functional Consultant</strong> &mdash; Official Odoo Certification</li>
+            <li><strong>Business Analysis Foundations</strong> &mdash; LinkedIn Learning (Feb 2025)</li>
+            <li><strong>Project Management Foundations</strong> &mdash; LinkedIn Learning (Aug 2024)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="languages">
+    <div class="container">
+      <h2 class="section-title">Languages</h2>
+      <div class="lang-row">
+        <div class="lang-item">
+          <div class="name">Arabic</div>
+          <div class="bar"><div class="bar-fill" style="width:100%"></div></div>
+          <div class="level">Native / Fluent</div>
+        </div>
+        <div class="lang-item">
+          <div class="name">English</div>
+          <div class="bar"><div class="bar-fill" style="width:85%"></div></div>
+          <div class="level">Professional Working Proficiency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">Get In Touch</h2>
+    <p class="section-sub">Open to new ERP consulting and implementation opportunities.</p>
+      <div class="contact-card">
+        <p>Let's talk about your next Odoo implementation.</p>
+        <div class="contact-links">
+          <a href="mailto:badrmohamedsayed0@gmail.com">badrmohamedsayed0@gmail.com</a>
+          <a href="tel:+201556667797">+20 155 666 7797</a>
+          <a href="https://linkedin.com/in/badr-mohamed-badr" target="_blank" rel="noopener">LinkedIn</a>
+          <span>Cairo, Egypt</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Badr Mohamed. Built with HTML &amp; CSS.
+  </footer>
+
+  </body>
+  </html>
+  
